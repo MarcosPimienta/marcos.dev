@@ -73,3 +73,8 @@
 .contact-link:hover {
   text-decoration: underline;
 }
+
+.contact-panel p.contact-location {
+  font-size: 0.85em;
+  opacity: 0.75;
+}

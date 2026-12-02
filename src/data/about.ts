@@ -1,10 +1,11 @@
 // About content: profile, skills, experience (most recent first), education.
 
 export const profileText =
-  "Full-stack developer and 3D web engineer. I bring together interactive 3D, " +
-  "product-focused front ends and scalable back ends, from Babylon.js and Three.js " +
-  "scenes to Node.js and Python APIs on PostgreSQL. Before software I worked in games, " +
-  "3D animation and teaching, which still shapes how I build for people.";
+  "Florida-based 3D web engineer. I help brands and agencies let customers see and " +
+  "build products in 3D, right in the browser, before they buy. I've built footwear 3D " +
+  "pipeline tooling at Nike, WebGL and Cesium flight-mission simulation at Beastcode, and " +
+  "the full e-commerce platform for my own specialty coffee brand. Before software I worked " +
+  "in games and 3D animation, so I handle both the code and the 3D assets.";
 
 // How many recent roles to show in full; older ones sit behind "Earlier roles".
 export const RECENT_ROLES = 4;
@@ -74,14 +75,14 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    title: "Software Engineer (Full Stack)",
+    title: "Founder & Lead Engineer",
     company: "Café Amantti",
-    location: "Medellín, Colombia · Remote · Full-time",
+    location: "Remote",
     period: "January 2023 – Present",
     bullets: [
-      "Designed and built from scratch the platform that runs Café Amantti, a Colombian specialty coffee brand. It covers the online store, the customer portal and the back-office system the company uses for sales, inventory, purchasing and finance.",
-      "Online store with subscriptions, ePayco payments, order tracking and WhatsApp notifications.",
-      "Siigo integration for DIAN e-invoicing (Colombian tax authority), plus credit notes, purchases, customer receipts and sales import.",
+      "Founded a specialty coffee brand and designed and built from scratch the platform that runs it: the online store with a 3D product showcase, the customer portal and the back-office system for sales, inventory, purchasing and finance.",
+      "Online store with subscriptions, online payments, order tracking and WhatsApp notifications.",
+      "Accounting-software integration for government e-invoicing, plus credit notes, purchases, customer receipts and sales import.",
       "Lot-based inventory ledger (Kardex) that tracks coffee from parchment and green through hulling, roasting and packaging. A PostgreSQL trigger derives each product's stock from its inventory movements, which eliminated mismatches between the two.",
       "Finance modules: cash flow, P&L, receivables and payables, loans, fixed assets, and automated bank reconciliation from PDF, Excel and CSV statements.",
       "PDF quotes and commercial proposals, a client CRM with multi-site accounts, and tracking of espresso machines placed with corporate clients on loan.",
@@ -91,7 +92,7 @@ export const experience: ExperienceEntry[] = [
   {
     title: "Software Engineer",
     company: "Freelance",
-    location: "Miami, Florida",
+    location: "Florida · Remote",
     period: "July 2023 – Present",
     bullets: [
       "Developed interactive dashboards and customer-facing interfaces for web platforms, leveraging React, TypeScript, and modern state management.",
@@ -120,6 +121,7 @@ export const experience: ExperienceEntry[] = [
       "Developed in-house Python plugins for Adobe Substance Painter, streamlining asset pipelines.",
       "Generated CAD and BOM document templates integrating materials, colors, and footwear parts, improving resource tracking.",
       "Developed UI widgets using Qt/PyQt, enhancing front-end interactions with integrated tooling.",
+      "Engineered a custom rendering pipeline with Unity HDRP for footwear product visualization.",
     ],
   },
   {
@@ -131,6 +133,8 @@ export const experience: ExperienceEntry[] = [
       "Developed and maintained a full-stack web application for AIFRL, simulating flight missions in a microservice environment using C++ and WebGL.",
       "Utilized Vue.js for user interfaces and C# to bridge proprietary 3D graphics engine features with backend systems.",
       "Designed APIs to receive and process heterogeneous data including raw text, video, and audio (WebRTC).",
+      "Engineered a real-time digital twin in Unity that monitors military assets by combining sensor data with CAD models.",
+      "Built interactive 3D mapping with real-time overlays for mission planning, route visualization and operational areas using Cesium.js and Vue.js.",
     ],
   },
   {

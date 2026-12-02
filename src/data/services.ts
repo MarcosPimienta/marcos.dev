@@ -1,47 +1,44 @@
 // What you offer. Each group renders as a collapsible section.
 export const services: { id: string; title: string; items: string[] }[] = [
   {
-    id: "interactive",
-    title: "Interactive Web Experiences & 3D",
+    id: "configurators",
+    title: "3D Product Configurators",
     items: [
-      "3D product configurators and e-commerce previews",
-      "Interactive 3D maps with geospatial layers and data integration",
-      "Educational simulations with seasonal/environmental transitions",
-      "Custom data visualizations augmented with particle & scene effects",
-      "Performance-conscious WebGL integration in web apps",
+      "Customers swap parts, colors and materials live, then add the exact build to cart",
+      "Embedded in your store: Shopify, headless or custom checkout",
+      "Rules that block incompatible options and keep pricing in sync",
+      "Blender-to-glTF asset pipeline, optimized to load fast on phones",
+      "Fixed-scope pilot: one product, core options, live on your site in a few weeks",
+    ],
+  },
+  {
+    id: "experiences",
+    title: "Interactive 3D Product Pages & Launches",
+    items: [
+      "3D product viewers that replace static photo grids",
+      "Launch and campaign microsites with real-time 3D scenes",
+      "White-label 3D development for creative and e-commerce agencies",
+      "Performance-conscious WebGL (Three.js, Babylon.js, React Three Fiber)",
+    ],
+  },
+  {
+    id: "geospatial",
+    title: "3D Maps, Simulation & Digital Twins",
+    items: [
+      "Interactive 3D maps with geospatial layers and live data (Cesium, WebGL)",
+      "Real-time digital twins combining sensor data with CAD models",
+      "Mission-planning and operational dashboards with 3D overlays",
+      "Custom data visualizations with particle and scene effects",
     ],
   },
   {
     id: "fullstack",
-    title: "Full-Stack Web Engineering",
+    title: "The Full Stack Behind It",
     items: [
-      "REST API design & integration",
-      "Scalable application architecture with real-world deployment patterns",
-      "Relational database schema design, indexing strategy, migrations (Postgres, MySQL)",
-      "Authentication/authorization, validation, security hardening",
-      "Testing strategy: unit, integration, end-to-end for confidence in releases",
-    ],
-  },
-  {
-    id: "frontend",
-    title: "Frontend & UX Engineering",
-    items: [
-      "Component-driven UI (React, Vue, design systems)",
-      "Responsive layouts, accessibility compliance, cross-device consistency",
-      "Hydration/SSR strategies, perceived performance optimization",
-      "Animation & transition design to guide user attention",
-      "Tool-like dashboards and control panels with clear affordances",
-    ],
-  },
-  {
-    id: "engineering",
-    title: "Software Engineering",
-    items: [
-      "Design patterns & separation of concerns (SRP, modularity)",
-      "Code quality practices: reviews, linters, typing, documentation",
-      "Versioning & Git workflows, branching strategies",
-      "Test automation and regression prevention",
-      "Technical debt assessment and gradual remediation",
+      "React and TypeScript front ends, Node.js and Python APIs, PostgreSQL",
+      "Payments, subscriptions, inventory and accounting integrations",
+      "Authentication, security hardening and automated testing",
+      "Deployment, monitoring and handoff documentation for your team",
     ],
   },
 ];

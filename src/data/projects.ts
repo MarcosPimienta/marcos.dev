@@ -15,12 +15,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "Café Amantti – Coffee Platform: 3D Store, Customer Portal & Back Office",
-    summary: "The full platform behind a Colombian specialty coffee brand: 3D storefront, subscriptions, e-invoicing, inventory and finance.",
+    summary: "The full platform behind my own specialty coffee brand: 3D storefront, subscriptions, payments, inventory and accounting.",
     featured: true,
     media: "CafeAmantti",
     url: "https://www.cafeamantti.com/",
     description:
-      "Designed and built from scratch as Café Amantti's full-stack engineer. One platform runs the online store, the customer portal and the back-office system the company uses for sales, inventory, purchasing and finance. On the storefront, each roast is a 3D bag model shoppers can rotate and inspect before choosing weight and grind.",
+      "Designed and built from scratch as founder and lead engineer of Café Amantti. One platform runs the online store, the customer portal and the back-office system the company uses for sales, inventory, purchasing and finance. On the storefront, each roast is a 3D bag model shoppers can rotate and inspect before choosing weight and grind.",
     features: [
       "☕ 3D product carousel: one glTF bag model per roast (Premium, Honey Process, Chiroso), drag to rotate",
       "🛒 Online store with subscriptions, ePayco payments, order tracking and WhatsApp notifications",

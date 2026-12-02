@@ -35,7 +35,12 @@ const contacts = [
 
 const ContactPanel: React.FC = () => (
   <div className="contact-panel">
-    <p>Have a project in mind or a role to talk about? I'd love to hear from you.</p>
+    <p>
+      Selling a customizable product, or an agency with a 3D project to staff? Email me a link to the
+      product and what you have in mind, and I'll reply with how I'd approach it and a fixed-price
+      estimate.
+    </p>
+    <p className="contact-location">{profile.location}</p>
     <div className="contact-grid">
       {contacts.map((c) => (
         <div key={c.name} className="contact-item">

@@ -1,0 +1,288 @@
+From 413b712a746b6124c7a8317a2709434aa85b273a Mon Sep 17 00:00:00 2001
+From: Marcos Pimienta <fenix3819@gmail.com>
+Date: Tue, 1 Dec 2026 22:07:42 -0500
+Subject: [PATCH] Reposition portfolio for US e-commerce clients
+
+- Tagline, pitch and meta tags lead with 3D product configurators
+- Hide Open to work badge; add Florida / US time zones location
+- Services rewritten as client offers, incl. fixed-scope pilot
+- Cafe Amantti shown as founder & lead engineer; US-friendly wording
+- Stronger Nike and Beastcode bullets; client-focused contact CTA
+- Real noscript fallback so search engines see the content
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BCrHpczxBdvGHSnCfh2Ubu
+---
+ public/css/contact.css |  5 ++++
+ public/index.html      | 19 +++++++++------
+ src/ContactPanel.tsx   |  7 +++++-
+ src/data/about.ts      | 24 +++++++++++--------
+ src/data/profile.ts    |  7 +++---
+ src/data/projects.ts   |  4 ++--
+ src/data/services.ts   | 53 ++++++++++++++++++++----------------------
+ 7 files changed, 68 insertions(+), 51 deletions(-)
+
+diff --git a/public/css/contact.css b/public/css/contact.css
+index d8cb399..f93bdbe 100644
+--- a/public/css/contact.css
++++ b/public/css/contact.css
+@@ -73,3 +73,8 @@
+ .contact-link:hover {
+   text-decoration: underline;
+ }
++
++.contact-panel p.contact-location {
++  font-size: 0.85em;
++  opacity: 0.75;
++}
+diff --git a/public/index.html b/public/index.html
+index 842dd11..f3f4f27 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -3,8 +3,8 @@
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+-  <title>Marcos Pimienta · Full-stack &amp; 3D web engineer</title>
+-  <meta name="description" content="Portfolio of Marcos Pimienta, full-stack and 3D web engineer: interactive 3D experiences, product configurators and the full-stack apps behind them." />
++  <title>Marcos Pimienta · 3D product configurators for e-commerce</title>
++  <meta name="description" content="Marcos Pimienta, Florida-based 3D web engineer. Interactive 3D product configurators for e-commerce brands and agencies, plus the full-stack stores behind them. Ex-Nike." />
+   <meta name="theme-color" content="#0a0a0a" />
+   <link rel="canonical" href="https://marcospimienta.github.io/marcos.dev/" />
+   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E" />
+@@ -12,15 +12,15 @@
+   <!-- Link previews (LinkedIn, Slack, iMessage, X…) -->
+   <meta property="og:type" content="website" />
+   <meta property="og:url" content="https://marcospimienta.github.io/marcos.dev/" />
+-  <meta property="og:title" content="Marcos Pimienta · Full-stack &amp; 3D web engineer" />
+-  <meta property="og:description" content="Interactive 3D experiences, product configurators and the full-stack apps behind them." />
++  <meta property="og:title" content="Marcos Pimienta · 3D product configurators for e-commerce" />
++  <meta property="og:description" content="Interactive 3D product configurators for e-commerce brands and agencies, plus the full-stack stores behind them." />
+   <meta property="og:image" content="https://marcospimienta.github.io/marcos.dev/media/og-image.jpg" />
+   <meta property="og:image:width" content="1200" />
+   <meta property="og:image:height" content="630" />
+   <meta property="og:image:alt" content="A stylised 3D sakura garden next to the name Marcos Pimienta" />
+   <meta name="twitter:card" content="summary_large_image" />
+-  <meta name="twitter:title" content="Marcos Pimienta · Full-stack &amp; 3D web engineer" />
+-  <meta name="twitter:description" content="Interactive 3D experiences, product configurators and the full-stack apps behind them." />
++  <meta name="twitter:title" content="Marcos Pimienta · 3D product configurators for e-commerce" />
++  <meta name="twitter:description" content="Interactive 3D product configurators for e-commerce brands and agencies, plus the full-stack stores behind them." />
+   <meta name="twitter:image" content="https://marcospimienta.github.io/marcos.dev/media/og-image.jpg" />
+ 
+   <!-- Font preload -->
+@@ -42,6 +42,11 @@
+ </head>
+ <body>
+   <div id="root"></div>
+-  <noscript>Marcos Pimienta, full-stack &amp; 3D web engineer. This portfolio needs JavaScript. Contact: fenix3819@gmail.com</noscript>
++  <noscript>
++    <h1>Marcos Pimienta: 3D web engineer</h1>
++    <p>Florida-based. I build interactive 3D product configurators for e-commerce brands and agencies, plus the full-stack stores behind them. Ex-Nike (footwear 3D pipeline tooling), Beastcode (WebGL and Cesium flight-mission simulation).</p>
++    <p>Work: Café Amantti (3D storefront and full e-commerce platform), EmberForge3D (real-time modular 3D configurator), GomitasAngel (3D gift-box customizer).</p>
++    <p>Contact: <a href="mailto:fenix3819@gmail.com">fenix3819@gmail.com</a></p>
++  </noscript>
+ </body>
+ </html>
+diff --git a/src/ContactPanel.tsx b/src/ContactPanel.tsx
+index c18f732..a4f8551 100644
+--- a/src/ContactPanel.tsx
++++ b/src/ContactPanel.tsx
+@@ -35,7 +35,12 @@ const contacts = [
+ 
+ const ContactPanel: React.FC = () => (
+   <div className="contact-panel">
+-    <p>Have a project in mind or a role to talk about? I'd love to hear from you.</p>
++    <p>
++      Selling a customizable product, or an agency with a 3D project to staff? Email me a link to the
++      product and what you have in mind, and I'll reply with how I'd approach it and a fixed-price
++      estimate.
++    </p>
++    <p className="contact-location">{profile.location}</p>
+     <div className="contact-grid">
+       {contacts.map((c) => (
+         <div key={c.name} className="contact-item">
+diff --git a/src/data/about.ts b/src/data/about.ts
+index be03782..fe9466a 100644
+--- a/src/data/about.ts
++++ b/src/data/about.ts
+@@ -1,10 +1,11 @@
+ // About content: profile, skills, experience (most recent first), education.
+ 
+ export const profileText =
+-  "Full-stack developer and 3D web engineer. I bring together interactive 3D, " +
+-  "product-focused front ends and scalable back ends, from Babylon.js and Three.js " +
+-  "scenes to Node.js and Python APIs on PostgreSQL. Before software I worked in games, " +
+-  "3D animation and teaching, which still shapes how I build for people.";
++  "Florida-based 3D web engineer. I help brands and agencies let customers see and " +
++  "build products in 3D, right in the browser, before they buy. I've built footwear 3D " +
++  "pipeline tooling at Nike, WebGL and Cesium flight-mission simulation at Beastcode, and " +
++  "the full e-commerce platform for my own specialty coffee brand. Before software I worked " +
++  "in games and 3D animation, so I handle both the code and the 3D assets.";
+ 
+ // How many recent roles to show in full; older ones sit behind "Earlier roles".
+ export const RECENT_ROLES = 4;
+@@ -74,14 +75,14 @@ export interface ExperienceEntry {
+ 
+ export const experience: ExperienceEntry[] = [
+   {
+-    title: "Software Engineer (Full Stack)",
++    title: "Founder & Lead Engineer",
+     company: "Café Amantti",
+-    location: "Medellín, Colombia · Remote · Full-time",
++    location: "Remote",
+     period: "January 2023 – Present",
+     bullets: [
+-      "Designed and built from scratch the platform that runs Café Amantti, a Colombian specialty coffee brand. It covers the online store, the customer portal and the back-office system the company uses for sales, inventory, purchasing and finance.",
+-      "Online store with subscriptions, ePayco payments, order tracking and WhatsApp notifications.",
+-      "Siigo integration for DIAN e-invoicing (Colombian tax authority), plus credit notes, purchases, customer receipts and sales import.",
++      "Founded a specialty coffee brand and designed and built from scratch the platform that runs it: the online store with a 3D product showcase, the customer portal and the back-office system for sales, inventory, purchasing and finance.",
++      "Online store with subscriptions, online payments, order tracking and WhatsApp notifications.",
++      "Accounting-software integration for government e-invoicing, plus credit notes, purchases, customer receipts and sales import.",
+       "Lot-based inventory ledger (Kardex) that tracks coffee from parchment and green through hulling, roasting and packaging. A PostgreSQL trigger derives each product's stock from its inventory movements, which eliminated mismatches between the two.",
+       "Finance modules: cash flow, P&L, receivables and payables, loans, fixed assets, and automated bank reconciliation from PDF, Excel and CSV statements.",
+       "PDF quotes and commercial proposals, a client CRM with multi-site accounts, and tracking of espresso machines placed with corporate clients on loan.",
+@@ -91,7 +92,7 @@ export const experience: ExperienceEntry[] = [
+   {
+     title: "Software Engineer",
+     company: "Freelance",
+-    location: "Miami, Florida",
++    location: "Florida · Remote",
+     period: "July 2023 – Present",
+     bullets: [
+       "Developed interactive dashboards and customer-facing interfaces for web platforms, leveraging React, TypeScript, and modern state management.",
+@@ -120,6 +121,7 @@ export const experience: ExperienceEntry[] = [
+       "Developed in-house Python plugins for Adobe Substance Painter, streamlining asset pipelines.",
+       "Generated CAD and BOM document templates integrating materials, colors, and footwear parts, improving resource tracking.",
+       "Developed UI widgets using Qt/PyQt, enhancing front-end interactions with integrated tooling.",
++      "Engineered a custom rendering pipeline with Unity HDRP for footwear product visualization.",
+     ],
+   },
+   {
+@@ -131,6 +133,8 @@ export const experience: ExperienceEntry[] = [
+       "Developed and maintained a full-stack web application for AIFRL, simulating flight missions in a microservice environment using C++ and WebGL.",
+       "Utilized Vue.js for user interfaces and C# to bridge proprietary 3D graphics engine features with backend systems.",
+       "Designed APIs to receive and process heterogeneous data including raw text, video, and audio (WebRTC).",
++      "Engineered a real-time digital twin in Unity that monitors military assets by combining sensor data with CAD models.",
++      "Built interactive 3D mapping with real-time overlays for mission planning, route visualization and operational areas using Cesium.js and Vue.js.",
+     ],
+   },
+   {
+diff --git a/src/data/profile.ts b/src/data/profile.ts
+index 5289d50..ed16e9f 100644
+--- a/src/data/profile.ts
++++ b/src/data/profile.ts
+@@ -1,11 +1,12 @@
+ // Who you are, in one place. Used by the desktop header, the mobile hero, Contact and meta tags.
+ export const profile = {
+   name: "Marcos Pimienta",
+-  tagline: "Full-stack & 3D web engineer",
++  tagline: "3D web engineer · Product configurators",
+   pitch:
+-    "I build interactive 3D experiences, product configurators and the full-stack apps behind them.",
++    "I build interactive 3D product configurators for e-commerce brands and agencies, plus the full-stack stores behind them.",
++  location: "Florida · Remote, US time zones",
+   // Shows the green "Open to work" badge. Set to false when you're not looking.
+-  openToWork: true,
++  openToWork: false,
+   // Path to your CV under public/, e.g. "cv/Marcos-Pimienta-CV.pdf". The CV buttons stay
+   // hidden while this is null.
+   cvPath: null as string | null,
+diff --git a/src/data/projects.ts b/src/data/projects.ts
+index 2908eb9..983f4fc 100644
+--- a/src/data/projects.ts
++++ b/src/data/projects.ts
+@@ -15,12 +15,12 @@ export interface Project {
+ export const projects: Project[] = [
+   {
+     title: "Café Amantti – Coffee Platform: 3D Store, Customer Portal & Back Office",
+-    summary: "The full platform behind a Colombian specialty coffee brand: 3D storefront, subscriptions, e-invoicing, inventory and finance.",
++    summary: "The full platform behind my own specialty coffee brand: 3D storefront, subscriptions, payments, inventory and accounting.",
+     featured: true,
+     media: "CafeAmantti",
+     url: "https://www.cafeamantti.com/",
+     description:
+-      "Designed and built from scratch as Café Amantti's full-stack engineer. One platform runs the online store, the customer portal and the back-office system the company uses for sales, inventory, purchasing and finance. On the storefront, each roast is a 3D bag model shoppers can rotate and inspect before choosing weight and grind.",
++      "Designed and built from scratch as founder and lead engineer of Café Amantti. One platform runs the online store, the customer portal and the back-office system the company uses for sales, inventory, purchasing and finance. On the storefront, each roast is a 3D bag model shoppers can rotate and inspect before choosing weight and grind.",
+     features: [
+       "☕ 3D product carousel: one glTF bag model per roast (Premium, Honey Process, Chiroso), drag to rotate",
+       "🛒 Online store with subscriptions, ePayco payments, order tracking and WhatsApp notifications",
+diff --git a/src/data/services.ts b/src/data/services.ts
+index 9e46e87..b9cc866 100644
+--- a/src/data/services.ts
++++ b/src/data/services.ts
+@@ -1,47 +1,44 @@
+ // What you offer. Each group renders as a collapsible section.
+ export const services: { id: string; title: string; items: string[] }[] = [
+   {
+-    id: "interactive",
+-    title: "Interactive Web Experiences & 3D",
++    id: "configurators",
++    title: "3D Product Configurators",
+     items: [
+-      "3D product configurators and e-commerce previews",
+-      "Interactive 3D maps with geospatial layers and data integration",
+-      "Educational simulations with seasonal/environmental transitions",
+-      "Custom data visualizations augmented with particle & scene effects",
+-      "Performance-conscious WebGL integration in web apps",
++      "Customers swap parts, colors and materials live, then add the exact build to cart",
++      "Embedded in your store: Shopify, headless or custom checkout",
++      "Rules that block incompatible options and keep pricing in sync",
++      "Blender-to-glTF asset pipeline, optimized to load fast on phones",
++      "Fixed-scope pilot: one product, core options, live on your site in a few weeks",
+     ],
+   },
+   {
+-    id: "fullstack",
+-    title: "Full-Stack Web Engineering",
++    id: "experiences",
++    title: "Interactive 3D Product Pages & Launches",
+     items: [
+-      "REST API design & integration",
+-      "Scalable application architecture with real-world deployment patterns",
+-      "Relational database schema design, indexing strategy, migrations (Postgres, MySQL)",
+-      "Authentication/authorization, validation, security hardening",
+-      "Testing strategy: unit, integration, end-to-end for confidence in releases",
++      "3D product viewers that replace static photo grids",
++      "Launch and campaign microsites with real-time 3D scenes",
++      "White-label 3D development for creative and e-commerce agencies",
++      "Performance-conscious WebGL (Three.js, Babylon.js, React Three Fiber)",
+     ],
+   },
+   {
+-    id: "frontend",
+-    title: "Frontend & UX Engineering",
++    id: "geospatial",
++    title: "3D Maps, Simulation & Digital Twins",
+     items: [
+-      "Component-driven UI (React, Vue, design systems)",
+-      "Responsive layouts, accessibility compliance, cross-device consistency",
+-      "Hydration/SSR strategies, perceived performance optimization",
+-      "Animation & transition design to guide user attention",
+-      "Tool-like dashboards and control panels with clear affordances",
++      "Interactive 3D maps with geospatial layers and live data (Cesium, WebGL)",
++      "Real-time digital twins combining sensor data with CAD models",
++      "Mission-planning and operational dashboards with 3D overlays",
++      "Custom data visualizations with particle and scene effects",
+     ],
+   },
+   {
+-    id: "engineering",
+-    title: "Software Engineering",
++    id: "fullstack",
++    title: "The Full Stack Behind It",
+     items: [
+-      "Design patterns & separation of concerns (SRP, modularity)",
+-      "Code quality practices: reviews, linters, typing, documentation",
+-      "Versioning & Git workflows, branching strategies",
+-      "Test automation and regression prevention",
+-      "Technical debt assessment and gradual remediation",
++      "React and TypeScript front ends, Node.js and Python APIs, PostgreSQL",
++      "Payments, subscriptions, inventory and accounting integrations",
++      "Authentication, security hardening and automated testing",
++      "Deployment, monitoring and handoff documentation for your team",
+     ],
+   },
+ ];
+-- 
+2.43.0
+
